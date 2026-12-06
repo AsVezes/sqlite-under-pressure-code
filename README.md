@@ -1,4 +1,65 @@
-# SQLite Under Pressure — Companion Code (Work in Progress)
+# SQLite Under Pressure — Companion Code
+
+Companion materials for *SQLite Under Pressure: Transactions, Concurrency, Performance, and Failure Recovery*.
+
+**Status: release candidate; final editorial acceptance and release are pending.** The reader-facing source, patches and checkpoint trees are frozen at [`10f20958feab`](https://github.com/AsVezes/sqlite-under-pressure-code/tree/10f20958feab510890f66c9acdfe3d09be4e1a65). The manuscript is not distributed in this repository. Do not use a moving branch as a substitute for the revision named in your book.
+
+## Start here
+
+- [Download the pinned companion kit (ZIP)](https://github.com/AsVezes/sqlite-under-pressure-code/archive/10f20958feab510890f66c9acdfe3d09be4e1a65.zip).
+- [Download the starter before CP00 (ZIP)](https://github.com/AsVezes/sqlite-under-pressure-code/archive/26b6888f3ab74fb47248dfde7a113b2afd78b46d.zip).
+- [Checkpoint guide CP00–CP11](https://github.com/AsVezes/sqlite-under-pressure-code/blob/10f20958feab510890f66c9acdfe3d09be4e1a65/stockroom/CHECKPOINTS.md) — distinguishes cumulative build-along, historical snapshots and direct-entry repairs.
+- [Stockroom Ledger commands](https://github.com/AsVezes/sqlite-under-pressure-code/blob/10f20958feab510890f66c9acdfe3d09be4e1a65/stockroom/README.md).
+- [Laboratories](https://github.com/AsVezes/sqlite-under-pressure-code/tree/10f20958feab510890f66c9acdfe3d09be4e1a65/labs) and [numbered patches](https://github.com/AsVezes/sqlite-under-pressure-code/tree/10f20958feab510890f66c9acdfe3d09be4e1a65/stockroom/steps).
+
+The complete project route uses Python 3.12 or later, Git, the SQLite command-line shell and a compatible POSIX shell. Record the Python-linked SQLite version and source ID separately from those of the CLI. Follow the edition's setup instructions and use the exact source revision specified there. The isolated L01 probe has a lower Python requirement than the continuous project.
+
+Use **disposable databases only**, especially for exercises involving interruption, corruption, capacity and recovery. Keep the starter, kit and working database separate. Keep the same absolute database path through the cumulative checkpoints when instructed.
+
+From the pinned kit root, run this initial smoke test:
+
+~~~sh
+python3 labs/l01_identity.py
+python3 -m unittest discover -s tests -v
+~~~
+
+The L01 probe reports its engine identity, independent connections and explicit oracles. Exit zero is evidence for that invocation, not proof of crash durability or the complete reader route.
+
+## Build along or resume
+
+Follow the chapter sequence and the pinned checkpoint guide. Do not apply direct-entry repair patches on top of the cumulative build-along. The historical CP08 direct-entry snapshot retains a documented writer difference; CP09–CP11 repaired entries are intended to match the cumulative trees.
+
+For independent verification of the cumulative chain in disposable workspaces, the pinned kit includes:
+
+~~~sh
+python3 tools/verify_patch_chain.py \
+  --starter "/absolute/path/to/unpacked-starter" \
+  --run-tests \
+  --log-dir "/absolute/path/to/new-empty-evidence-dir"
+~~~
+
+For a direct historical entry, download the corresponding snapshot from the checkpoint guide and use:
+
+~~~sh
+python3 tools/verify_direct_entries.py \
+  --snapshot "/absolute/path/to/historical-cp11-archive" \
+  --checkpoint 11 --run-tests
+~~~
+
+The direct-entry verifier supports CP08–CP11. The commands above are drawn from the pinned kit and have been exercised during candidate preparation on Linux. Independent final acceptance and checks for other promised environments are not yet complete. Do not interpret a passing test on one machine as a production durability guarantee.
+
+## Feedback and edition status
+
+For reproducible issues, identify the book revision, chapter or checkpoint, platform, exact commands, engine identity, expected result and actual result. Do not share personal data or production databases.
+
+Final release identification and code licensing remain pending. This status does not grant additional rights or announce publication.
+
+## Earlier development notes
+
+The following historical notes describe earlier prototype milestones and the scope of their original checks. They are not the current release status. The pinned source and checkpoint guide take precedence for the reader route.
+
+<details>
+<summary>Development history and original smoke-test notes</summary>
 
 Public companion code for the planned *SQLite Under Pressure: Transactions, Concurrency, Performance, and Failure Recovery* book. This repository is in **technical prototyping**, not a validated release or a finished reader checkpoint. The manuscript and internal editorial records are not published here.
 
@@ -105,3 +166,6 @@ use the corresponding `stockroom/steps/cp08-repair.patch`,
 again on top of the numbered build-along patches. The direct-entry repair
 preimage hashes have been checked against their historical Git tree
 snapshots, but independent executable replay remains pending.
+
+
+</details>
